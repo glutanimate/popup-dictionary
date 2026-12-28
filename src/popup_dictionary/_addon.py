@@ -31,11 +31,6 @@
 
 from ._version import __version__  # noqa: F401
 
-from .consts import ADDON
-from .libaddon.consts import setAddonProperties
-
-setAddonProperties(ADDON)
-
 from .migrate import migrate_addon
 from .reviewer import initialize_reviewer
 from .template import initialize_template

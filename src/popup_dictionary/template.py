@@ -161,8 +161,7 @@ def maybe_create_template():
     if not config["local"]["dictionaryEnabled"]:
         return
 
-    if maybe_add_note_type(mw, _dictionary_note_type):
-        mw.reset()
+    maybe_add_note_type(mw, _dictionary_note_type)
 
 
 def initialize_template():

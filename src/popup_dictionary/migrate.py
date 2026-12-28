@@ -33,8 +33,6 @@ import copy
 from typing import Any, Dict, List
 
 from .config import config
-from .libaddon.anki.configmanager import ConfigManager
-from .libaddon.platform import checkAnkiVersion
 
 _KEY_GENERAL_HOTKEY = "generalHotkey"
 
@@ -49,15 +47,12 @@ def reset_config_defaults(
     return config_dict
 
 
-def migrate_config(config_manager: ConfigManager):
+def migrate_config(config_manager):
     local_config = copy.deepcopy(config_manager["local"])
     default_config = config_manager.defaults["local"]
     keys_to_reset = []
 
-    if (
-        checkAnkiVersion("2.1.41")
-        and local_config[_KEY_GENERAL_HOTKEY] == "Ctrl+Shift+D"
-    ):
+    if local_config.get(_KEY_GENERAL_HOTKEY) == "Ctrl+Shift+D":
         # Anki 2.1.41 and up conflict with the old default key binding
         keys_to_reset.append(_KEY_GENERAL_HOTKEY)
 

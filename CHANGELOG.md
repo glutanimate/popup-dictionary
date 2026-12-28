@@ -12,6 +12,15 @@ If you enjoy Pop-up Dictionary, please consider supporting my work on Patreon, o
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed the add-on failing to load on Anki 2.1.50+ / 23.x / 24.x / 25.x / 26.x, which ship only Qt6 (PyQt5 imports replaced with `aqt.qt`; tested on Anki 26.11)
+- Fixed a JavaScript error when triggering the lookup hotkey with no text selected
+
+### Changed
+
+- Removed the bundled `libaddon` library, which depended on PyQt5; configuration now uses Anki's built-in add-on config API
+
 ## [1.0.0-beta.1] - 2021-08-04
 
 ### [Download](https://github.com/glutanimate/popup-dictionary/releases/tag/v1.0.0-beta.1)
