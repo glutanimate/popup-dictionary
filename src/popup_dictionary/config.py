@@ -33,7 +33,35 @@
 Handles add-on configuration
 """
 
-from aqt import mw
-from .libaddon.anki.configmanager import ConfigManager
+from typing import Any, Dict
 
-config = ConfigManager(mw)
+from aqt import mw
+
+_MODULE = __name__.split(".")[0]
+
+
+class _Config:
+    """Minimal stand-in for libaddon's ConfigManager: config["local"] returns
+    the current user config merged over the shipped defaults."""
+
+    @property
+    def defaults(self) -> Dict[str, Any]:
+        return {"local": mw.addonManager.addonConfigDefaults(_MODULE) or {}}
+
+    def __getitem__(self, key: str) -> Dict[str, Any]:
+        if key != "local":
+            raise KeyError(key)
+        merged = dict(self.defaults["local"])
+        merged.update(mw.addonManager.getConfig(_MODULE) or {})
+        return merged
+
+    def __setitem__(self, key: str, value: Dict[str, Any]) -> None:
+        if key != "local":
+            raise KeyError(key)
+        mw.addonManager.writeConfig(_MODULE, value)
+
+    def save(self, storage_name: str = "local") -> None:
+        pass  # writes happen immediately in __setitem__
+
+
+config = _Config()

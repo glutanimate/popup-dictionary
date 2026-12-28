@@ -104,6 +104,9 @@ $(document).ready(function () {
 
   invokeTooltipAtSelectedElm = function () {
     var selection = getSelected();
+    if (!selection || selection.rangeCount === 0) {
+      return;
+    }
     var selElm = selection.getRangeAt(0).startContainer.parentNode;
     var ttBoundElm = $(selElm).closest(".qtip-content");
     if (typeof ttBoundElm[0] === "undefined") {

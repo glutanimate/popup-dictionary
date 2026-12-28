@@ -36,7 +36,8 @@ JS libs
 from aqt import mw
 
 from .consts import ADDON
-from .libaddon.platform import MODULE_ADDON
+
+MODULE_ADDON = __name__.split(".")[0]
 
 
 # jQuery-migrate is required on 2.1.40+ to fix compatibility conflcits between

@@ -40,7 +40,9 @@ from aqt import mw
 from aqt.utils import askUser
 
 from .config import config
-from .libaddon.debug import logger
+import logging
+
+logger = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
     from anki.collection import Collection
